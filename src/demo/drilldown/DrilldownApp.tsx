@@ -12,7 +12,7 @@ export const DrilldownApp: React.FC = () => {
   return (
     <RouterProvider>
       <div className="mx-auto">
-        <div className="bg-white dark:bg-neutral-900 rounded-2xl border border-black/10 dark:border-white/10 shadow-sm">
+        <div className="bg-white dark:bg-(--sl-color-gray-7) rounded-2xl border border-black/10 dark:border-white/10 shadow-sm">
           <Routes
             viewer={(props) => (
               <DrilldownViewer {...props} getDepth={getDepth} />

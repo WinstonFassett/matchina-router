@@ -11,7 +11,7 @@ const Page: React.FC<
         {title}
       </h2>
     ) : null}
-    <div className="rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 shadow-sm">
+    <div className="rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-(--sl-color-gray-7) text-neutral-900 dark:text-neutral-100 shadow-sm">
       {children}
     </div>
   </div>
@@ -42,7 +42,7 @@ const BackButton: React.FC = () => {
       <Link
         name={back.name}
         params={back.params}
-        className="text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+        className="hover:underline inline-flex items-center gap-1"
       >
         ← Back
       </Link>

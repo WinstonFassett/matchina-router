@@ -30,7 +30,7 @@ export const RouterAppRTG: React.FC = () => {
           <div className="flex items-center justify-between gap-2 mb-3">
             <h2 className="text-xl font-semibold">Idiomatic Router Demo</h2>
             <button
-              className="inline-flex items-center rounded-md bg-slate-100 dark:bg-neutral-800 text-slate-800 dark:text-slate-200 px-2 py-1 text-xs hover:bg-slate-200 dark:hover:bg-neutral-700 active:bg-slate-300 dark:active:bg-neutral-600"
+              className="inline-flex items-center rounded-md bg-(--sl-color-gray-7) dark:bg-(--sl-color-gray-6) text-slate-800 dark:text-slate-200 px-2 py-1 text-xs hover:bg-(--sl-color-gray-6) dark:hover:bg-(--sl-color-gray-5) active:bg-(--sl-color-gray-5) dark:active:bg-(--sl-color-gray-4)"
               onClick={() => setDebugVis((v) => !v)}
               aria-pressed={debugVis}
             >
@@ -42,7 +42,7 @@ export const RouterAppRTG: React.FC = () => {
             <label className="text-sm flex items-center gap-2">
               <span>Mode</span>
               <select
-                className="rounded border border-black/10 dark:border-white/10 bg-white dark:bg-neutral-900 px-2 py-1 text-sm"
+                className="rounded border border-black/10 dark:border-white/10 bg-white dark:bg-(--sl-color-gray-7) px-2 py-1 text-sm"
                 value={mode}
                 onChange={(e) => setMode(e.target.value as any)}
               >
@@ -59,7 +59,7 @@ export const RouterAppRTG: React.FC = () => {
                 type="number"
                 step="0.05"
                 min="0"
-                className="w-24 rounded border border-black/10 dark:border-white/10 bg-white dark:bg-neutral-900 px-2 py-1 text-sm"
+                className="w-24 rounded border border-black/10 dark:border-white/10 bg-white dark:bg-(--sl-color-gray-7) px-2 py-1 text-sm"
                 value={durationSec}
                 onChange={(e) =>
                   setDurationSec(parseFloat(e.target.value) || 0)
@@ -67,7 +67,7 @@ export const RouterAppRTG: React.FC = () => {
               />
             </label>
           </div>
-          <div className="rounded-2xl border border-black/10 dark:border-white/10 bg-white/80 dark:bg-neutral-900/80 shadow-sm backdrop-blur">
+          <div className="rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-(--sl-color-gray-7) shadow-sm">
             <div className="px-4 pt-4">
               <nav className="flex flex-wrap gap-2 mb-3">
                 <Link name="Home">Home</Link>
