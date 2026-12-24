@@ -67,7 +67,7 @@ export const RouterAppRTG: React.FC = () => {
               />
             </label>
           </div>
-          <div className="rounded-2xl border border-black/10 dark:border-white/10 bg-white/80 dark:bg-neutral-900/80 shadow-sm backdrop-blur">
+          <div className="rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-neutral-900 shadow-sm">
             <div className="px-4 pt-4">
               <nav className="flex flex-wrap gap-2 mb-3">
                 <Link name="Home">Home</Link>

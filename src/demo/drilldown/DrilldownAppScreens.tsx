@@ -42,7 +42,7 @@ const BackButton: React.FC = () => {
       <Link
         name={back.name}
         params={back.params}
-        className="text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+        className="hover:underline inline-flex items-center gap-1"
       >
         ← Back
       </Link>

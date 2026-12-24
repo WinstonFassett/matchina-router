@@ -3,23 +3,23 @@ import { Link, store, Routes, useNavigation, useRouter } from "./router";
 import { useViewer } from "../../lib/route-viewer";
 
 export const Home: React.FC = () => (
-  <div className="rounded-xl border border-black/10 dark:border-white/10 bg-rose-50 text-slate-900 dark:bg-rose-900 dark:text-slate-100 shadow-sm p-4">
+  <div className="rounded-xl border border-black/10 dark:border-white/10 bg-neutral-50 dark:bg-neutral-900 text-slate-900 dark:text-slate-100 shadow-sm p-4">
     <h3 className="text-xl font-semibold mb-1">Home</h3>
     <p>Welcome!</p>
   </div>
 );
 export const About: React.FC = () => (
-  <div className="rounded-xl border border-black/10 dark:border-white/10 bg-sky-50 text-slate-900 dark:bg-sky-900 dark:text-slate-100 shadow-sm p-4">
+  <div className="rounded-xl border border-black/10 dark:border-white/10 bg-neutral-100 dark:bg-neutral-800 text-slate-900 dark:text-slate-100 shadow-sm p-4">
     <h3 className="text-xl font-semibold mb-1">About</h3>
     <p>About this app.</p>
   </div>
 );
 // Inline Products list as a view so the Products-level SlideViewer can capture exits/entries (props-only)
 const ProductsIndex: React.FC = () => (
-  <div className="rounded-xl border border-black/10 dark:border-white/10 bg-emerald-50 text-slate-900 dark:bg-emerald-900 dark:text-slate-100 shadow-sm p-4">
+  <div className="rounded-xl border border-black/10 dark:border-white/10 bg-white text-slate-900 dark:bg-neutral-900 dark:text-slate-100 shadow-sm p-4">
     <div className="flex flex-wrap gap-2">
       <Link name="ProductOverview" params={{ id: "42" }}>
-        <span className="inline-flex items-center rounded-md bg-blue-600 text-white px-3 py-1.5 text-sm hover:bg-blue-500 active:bg-blue-700">
+        <span className="inline-flex items-center rounded-md bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 px-3 py-1.5 text-sm hover:bg-neutral-700 dark:hover:bg-neutral-300 active:bg-neutral-800 dark:active:bg-neutral-400">
           View Product 42
         </span>
       </Link>
@@ -44,7 +44,7 @@ export const Products: React.FC<React.PropsWithChildren> = () => {
   } as const;
 
   return (
-    <div className="rounded-xl border border-black/10 dark:border-white/10 bg-emerald-50 text-slate-900 dark:bg-emerald-900 dark:text-slate-100 shadow-sm">
+    <div className="rounded-xl border border-black/10 dark:border-white/10 bg-white text-slate-900 dark:bg-neutral-900 dark:text-slate-100 shadow-sm">
       <div className="px-4 py-3 border-b border-black/5 dark:border-white/10">
         <h3 className="text-xl font-semibold">Products</h3>
       </div>
@@ -75,7 +75,7 @@ export const Product: React.FC<React.PropsWithChildren<{ id: string }>> = ({
         <span
           aria-current="page"
           data-active
-          className={`${base} bg-blue-600 text-white cursor-default pointer-events-none`}
+          className={`${base} bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 cursor-default pointer-events-none`}
         >
           {label}
         </span>
@@ -96,11 +96,11 @@ export const Product: React.FC<React.PropsWithChildren<{ id: string }>> = ({
   const productCardCls = React.useMemo(() => {
     switch (id) {
       case "42":
-        return "rounded-xl border border-black/10 dark:border-white/10 bg-blue-50 dark:bg-blue-900 text-slate-900 dark:text-slate-100 shadow-sm p-4";
+        return "rounded-xl border border-black/10 dark:border-white/10 bg-neutral-50 dark:bg-neutral-900 text-slate-900 dark:text-slate-100 shadow-sm p-4";
       case "abc":
-        return "rounded-xl border border-black/10 dark:border-white/10 bg-rose-50 dark:bg-rose-900 text-slate-900 dark:text-slate-100 shadow-sm p-4";
+        return "rounded-xl border border-black/10 dark:border-white/10 bg-neutral-100 dark:bg-neutral-800 text-slate-900 dark:text-slate-100 shadow-sm p-4";
       default:
-        return "rounded-xl border border-black/10 dark:border-white/10 bg-amber-50 dark:bg-amber-900 text-slate-900 dark:text-slate-100 shadow-sm p-4";
+        return "rounded-xl border border-black/10 dark:border-white/10 bg-neutral-200 dark:bg-neutral-700 text-slate-900 dark:text-slate-100 shadow-sm p-4";
     }
   }, [id]);
   return (
@@ -127,19 +127,19 @@ export const Product: React.FC<React.PropsWithChildren<{ id: string }>> = ({
 };
 // Nested Product tabs: return only body content; layout is applied by RouteLayouts
 export const ProductOverview: React.FC<{ id: string }> = (params) => (
-  <div className="rounded-lg bg-indigo-50 text-slate-900 dark:bg-indigo-900 dark:text-slate-100 p-3">
+  <div className="rounded-lg border border-black/10 dark:border-white/10 bg-white text-slate-900 dark:bg-neutral-950 dark:text-slate-100 p-3">
     <h4 className="font-semibold mb-1">Overview</h4>
     <p>Overview for product {params.id}</p>
   </div>
 );
 export const ProductSpecs: React.FC<{ id: string }> = (params) => (
-  <div className="rounded-lg bg-amber-50 text-slate-900 dark:bg-amber-900 dark:text-slate-100 p-3">
+  <div className="rounded-lg border border-black/10 dark:border-white/10 bg-neutral-100 text-slate-900 dark:bg-neutral-800 dark:text-slate-100 p-3">
     <h4 className="font-semibold mb-1">Specs</h4>
     <p>Specs for product {params.id}</p>
   </div>
 );
 export const ProductReviews: React.FC<{ id: string }> = (params) => (
-  <div className="rounded-lg bg-fuchsia-50 text-slate-900 dark:bg-fuchsia-900 dark:text-slate-100 p-3">
+  <div className="rounded-lg border border-black/10 dark:border-white/10 bg-neutral-200 text-slate-900 dark:bg-neutral-700 dark:text-slate-100 p-3">
     <h4 className="font-semibold mb-1">Reviews</h4>
     <p>Reviews for product {params.id}</p>
   </div>
@@ -203,7 +203,7 @@ export const ProductDetailLayout: React.FC<{
     const active = isActive(name);
     const clsBase = "px-2 py-1 rounded";
     const clsActive =
-      "bg-blue-600 text-white cursor-default pointer-events-none";
+      "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 cursor-default pointer-events-none";
     const clsDefault = "hover:bg-slate-100 dark:hover:bg-neutral-800";
     if (active) {
       return (
@@ -247,7 +247,7 @@ export const ProductDetailLayout: React.FC<{
   );
 };
 export const User: React.FC<{ userId: string }> = (props) => (
-  <div className="rounded-xl border border-black/10 dark:border-white/10 bg-purple-50 text-slate-900 dark:bg-purple-900 dark:text-slate-100 shadow-sm p-4">
+  <div className="rounded-xl border border-black/10 dark:border-white/10 bg-neutral-200 dark:bg-neutral-700 text-slate-900 dark:text-slate-100 shadow-sm p-4">
     <h3 className="text-xl font-semibold mb-1">User</h3>
     {JSON.stringify(props.userId ?? "MISSING in props" + JSON.stringify(props))}
   </div>

@@ -12,6 +12,38 @@
 }
 
 /*
+Accent: the same ink-and-pale-blue pairing as the Matchina library docs
+(docs/src/styles/themes/editorial.css in the matchina repo):
+  light  ink #15130f for the title, active nav pill, links and buttons
+  dark   pale blue #8fb9d6 for the same roles
+The pale blue also appears in light mode, but only as a tint behind things
+(--sl-color-accent-low), never as text, because it is too light to read on paper.
+Starlight reads these three variables for text, fills and tints:
+  --sl-color-accent-high  link and heading accents in dark mode
+  --sl-color-accent       link text, active nav pill and buttons in light mode
+  --sl-color-accent-low   tinted backgrounds (asides, hover, search highlight)
+*/
+:root {
+  --sl-color-accent-low: #20262b;
+  --sl-color-accent: #8fb9d6;
+  --sl-color-accent-high: #8fb9d6;
+}
+:root[data-theme="light"] {
+  --sl-color-accent-low: #d2e0e8;
+  --sl-color-accent: #15130f;
+  --sl-color-accent-high: #15130f;
+}
+
+/*
+The demos sit inside .not-content, so Starlight does not style their links and
+the browser's default blue (light) and lavender (dark) show through.
+Give them the accent role instead.
+*/
+.not-content a {
+  color: var(--sl-color-text-accent);
+}
+
+/*
 Add additional Tailwind styles to this file:
 https://tailwindcss.com/docs/adding-custom-styles#using-custom-css
 */
