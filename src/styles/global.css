@@ -12,26 +12,48 @@
 }
 
 /*
-Accent: the same ink-and-pale-blue pairing as the Matchina library docs
-(docs/src/styles/themes/editorial.css in the matchina repo):
-  light  ink #15130f for the title, active nav pill, links and buttons
-  dark   pale blue #8fb9d6 for the same roles
-The pale blue also appears in light mode, but only as a tint behind things
-(--sl-color-accent-low), never as text, because it is too light to read on paper.
-Starlight reads these three variables for text, fills and tints:
+Palette: one blue (hue ~205) in both themes, plus neutrals tinted toward it.
+  dark   pale blue #8fb9d6 (the Matchina library docs' Editorial accent)
+  light  deep blue #1d5f8f, the same hue at a lightness that reads on white
+Starlight reads three accent variables:
   --sl-color-accent-high  link and heading accents in dark mode
-  --sl-color-accent       link text, active nav pill and buttons in light mode
+  --sl-color-accent       link text, active nav pill, primary button fill in light mode
   --sl-color-accent-low   tinted backgrounds (asides, hover, search highlight)
+Contrast (WCAG 2.x), measured in the PR description:
+  light  #1d5f8f on #fff 6.8, #fff on #1d5f8f 6.8, #174f78 on #dcebf5 7.1
+  dark   #8fb9d6 on #13181b 8.7
+The grays are Starlight's usual ramp re-tinted to the same hue (saturation 8-25%),
+so surfaces, borders and secondary text sit in the same family as the accent.
 */
 :root {
-  --sl-color-accent-low: #20262b;
+  --sl-color-accent-low: #1c2b36;
   --sl-color-accent: #8fb9d6;
   --sl-color-accent-high: #8fb9d6;
+
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #ebeeef;
+  --sl-color-gray-2: #bec5ca;
+  --sl-color-gray-3: #8b959c;
+  --sl-color-gray-4: #535d65;
+  --sl-color-gray-5: #363e45;
+  --sl-color-gray-6: #232a2f;
+  --sl-color-gray-7: #1a1f23;
+  --sl-color-black: #13181b;
 }
 :root[data-theme="light"] {
-  --sl-color-accent-low: #d2e0e8;
-  --sl-color-accent: #15130f;
-  --sl-color-accent-high: #15130f;
+  --sl-color-accent-low: #dcebf5;
+  --sl-color-accent: #1d5f8f;
+  --sl-color-accent-high: #174f78;
+
+  --sl-color-white: #101519;
+  --sl-color-gray-1: #1b2228;
+  --sl-color-gray-2: #2a343c;
+  --sl-color-gray-3: #44515a;
+  --sl-color-gray-4: #818e98;
+  --sl-color-gray-5: #c3ced5;
+  --sl-color-gray-6: #e3e9ee;
+  --sl-color-gray-7: #eff3f6;
+  --sl-color-black: #f9fbfc;
 }
 
 /*
@@ -41,6 +63,11 @@ Give them the accent role instead.
 */
 .not-content a {
   color: var(--sl-color-text-accent);
+}
+/* Focus ring in the accent for the demo's links, buttons and inputs: 6.5:1 (light) and 8.6:1 (dark) on the page */
+.not-content :focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
 }
 
 /*
